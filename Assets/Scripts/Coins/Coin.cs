@@ -25,7 +25,10 @@ namespace Coins
             _flipTween = DOTween.Sequence();
             _flipTween.SetAutoKill(false);
             _flipTween.onComplete += () => _flipTween.Rewind();
-            _flipTween.Append(transform.DOJump(transform.position, _jumpPower, 1, _jumpDuration, false));
+            var jumpTween = transform.DOJump(transform.position, _jumpPower, 1, _jumpDuration, false);
+            var rotateTween = transform.DOShakeRotation(_jumpDuration, 35f, 5, 5f, true);
+            _flipTween.Append(jumpTween);
+            _flipTween.Join(rotateTween);
         }
 
         private void OnDestroy()
