@@ -15,6 +15,5 @@ namespace Services
         {
             public static TService ServiceInstance;
         }
-
     }
 }

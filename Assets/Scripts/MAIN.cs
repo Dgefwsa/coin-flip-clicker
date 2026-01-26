@@ -11,16 +11,9 @@ public class MAIN : MonoBehaviour
     private ICoinsManager _coinsManager;
     private void Awake()
     {
-        ICoinsManager coinsManager = new CoinManager();
-        IInputService input = new StandaloneInputService();
+        RegisterServices();
 
-        var container = AllServices.Container;
-
-        container.RegisterSingle(coinsManager);
-        container.RegisterSingle(input);
-
-        DOTween.Init();
-        DOTween.defaultAutoPlay = AutoPlay.None;
+        DOTweenInit();
     }
     private void Start()
     {
@@ -29,6 +22,21 @@ public class MAIN : MonoBehaviour
         
         _input = container.Single<IInputService>();
         _coinsManager = container.Single<ICoinsManager>();
+    }
+    private void DOTweenInit()
+    {
+        DOTween.Init();
+        DOTween.defaultAutoPlay = AutoPlay.None;
+    }
+    private void RegisterServices()
+    {
+        ICoinsManager coinsManager = new CoinManager();
+        IInputService input = new StandaloneInputService();
+        
+        var container = AllServices.Container;
+
+        container.RegisterSingle(coinsManager);
+        container.RegisterSingle(input);
     }
 
     private void Update()

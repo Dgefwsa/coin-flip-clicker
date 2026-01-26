@@ -7,6 +7,8 @@ namespace Coins
 {
     public class Coin : MonoBehaviour
     {
+        [SerializeField] private int _jumpPower;
+        [SerializeField] private int _jumpDuration;
         private ICoinsManager _coinManager;
         private Sequence _flipTween;
         private void Start()
@@ -16,13 +18,20 @@ namespace Coins
             foreach (Collider collider3d in GetComponentsInChildren<Collider>(true))
                 _coinManager.RegisterCoin(this, collider3d.GetInstanceID());
             
+            InitFlipTween();
+        }
+        private void InitFlipTween()
+        {
             _flipTween = DOTween.Sequence();
             _flipTween.SetAutoKill(false);
-            _flipTween.Append(transform.DOJump(transform.position, 4, 1, 2f, false));
+            _flipTween.onComplete += () => _flipTween.Rewind();
+            _flipTween.Append(transform.DOJump(transform.position, _jumpPower, 1, _jumpDuration, false));
         }
 
         private void OnDestroy()
         {
+            _flipTween.Kill();
+            
             foreach (Collider collider3d in GetComponentsInChildren<Collider>(true))
                 _coinManager.UnregisterCoin(collider3d.GetInstanceID());
         }
