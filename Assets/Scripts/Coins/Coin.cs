@@ -25,8 +25,8 @@ namespace Coins
             _flipTween = DOTween.Sequence();
             _flipTween.SetAutoKill(false);
             _flipTween.onComplete += () => _flipTween.Rewind();
-            var jumpTween = transform.DOJump(transform.position, _jumpPower, 1, _jumpDuration, false);
-            var shakeTween = transform.DOShakeRotation(_jumpDuration, 10f, 1, 15f, true);
+            var jumpTween = transform.DOJump(transform.position, _jumpPower, 1, _jumpDuration);
+            var shakeTween = transform.DOShakeRotation(_jumpDuration, 1, 1, 1);
             var rotateTween = transform.DORotate(new Vector3(0, 0, 720), _jumpDuration, RotateMode.FastBeyond360);
             var rotateSequence = DOTween.Sequence();
             rotateSequence.SetAutoKill(false);
@@ -46,7 +46,8 @@ namespace Coins
 
         public void DoFlip()
         {
-            _flipTween.Play();
+            if (!_flipTween.IsPlaying())
+                _flipTween.Play();
         }
     }
 }
