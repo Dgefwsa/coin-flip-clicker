@@ -3,11 +3,15 @@ using Coins;
 using DG.Tweening;
 using Input;
 using Physics;
+using Score;
+using Score.UI;
 using Services;
 using UnityEngine;
 
 public class MAIN : MonoBehaviour
 {
+    
+    [SerializeField]private ScoreUI _scoreUI;
     private IInputService _input;
     private ICoinsManager _coinsManager;
     private IPhysicsService _physics;
@@ -36,12 +40,14 @@ public class MAIN : MonoBehaviour
         ICoinsManager coinsManager = new CoinManager();
         IInputService input = new StandaloneInputService();
         IPhysicsService physics = new PhysicsService(coinsManager);
+        IScoreManager score = new ScoreManager(_scoreUI);
         
         var container = AllServices.Container;
 
         container.RegisterSingle(coinsManager);
         container.RegisterSingle(input);
         container.RegisterSingle(physics);
+        container.RegisterSingle(score);
     }
 
     private void Update()
