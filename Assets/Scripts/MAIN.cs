@@ -2,6 +2,7 @@ using System;
 using Coins;
 using DG.Tweening;
 using Input;
+using Physics;
 using Services;
 using UnityEngine;
 
@@ -9,6 +10,7 @@ public class MAIN : MonoBehaviour
 {
     private IInputService _input;
     private ICoinsManager _coinsManager;
+    private IPhysicsService _physics;
     private void Awake()
     {
         RegisterServices();
@@ -22,6 +24,7 @@ public class MAIN : MonoBehaviour
         
         _input = container.Single<IInputService>();
         _coinsManager = container.Single<ICoinsManager>();
+        _physics = container.Single<IPhysicsService>();
     }
     private void DOTweenInit()
     {
@@ -32,26 +35,24 @@ public class MAIN : MonoBehaviour
     {
         ICoinsManager coinsManager = new CoinManager();
         IInputService input = new StandaloneInputService();
+        IPhysicsService physics = new PhysicsService(coinsManager);
         
         var container = AllServices.Container;
 
         container.RegisterSingle(coinsManager);
         container.RegisterSingle(input);
+        container.RegisterSingle(physics);
     }
 
     private void Update()
     {
         if (_input.GetLeftMouseButtonDown())
         {
-            var ray = Camera.main.ScreenPointToRay(_input.GetScreenMousePosition());
-            if (Physics.Raycast(ray, out RaycastHit hit))
-            {
-                var coin = _coinsManager.GetCoin(hit.colliderInstanceID);
-                if (coin != null)
-                {
-                    _coinsManager.FlipCoin(coin);
-                }
-            }
+
+            var coin = _physics.RaycastCoin(_input.GetScreenMousePosition());
+            
+            if (coin) _coinsManager.FlipCoin(coin);
+            else _coinsManager.FlipCoin();
         }
     }
 }

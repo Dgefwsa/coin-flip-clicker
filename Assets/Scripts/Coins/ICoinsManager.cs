@@ -11,5 +11,6 @@ namespace Coins
         public Coin GetCoin(int instanceId = -1);
 
         public void FlipCoin(Coin coin);
+        public void FlipCoin();
     }
 }

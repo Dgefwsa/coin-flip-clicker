@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace Coins
@@ -19,6 +20,11 @@ namespace Coins
         public Coin GetCoin(int instanceId = -1) => _coins.GetValueOrDefault(instanceId);
         public void FlipCoin(Coin coin)
         {
+            coin.DoFlip();
+        }
+        public void FlipCoin()
+        {
+            var coin = _coins.First().Value;
             coin.DoFlip();
         }
     }
