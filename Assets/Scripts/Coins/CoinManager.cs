@@ -24,7 +24,8 @@ namespace Coins
         }
         public void FlipCoin()
         {
-            var coin = _coins.First().Value;
+            var coins = _coins.Where(c => !c.Value.IsFlipping);
+            var coin = coins.ElementAt(Random.Range(0, coins.Count() - 1)).Value; // :)
             coin.DoFlip();
         }
     }

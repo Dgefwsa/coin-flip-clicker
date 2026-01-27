@@ -11,6 +11,8 @@ namespace Coins
         [SerializeField] private int _jumpDuration;
         private ICoinsManager _coinManager;
         private Sequence _flipTween;
+        public bool IsFlipping => _flipTween.IsPlaying();
+        
         private void Start()
         {
             _coinManager = AllServices.Container.Single<ICoinsManager>();
